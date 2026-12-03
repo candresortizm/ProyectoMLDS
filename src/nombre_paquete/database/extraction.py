@@ -14,6 +14,7 @@ En Colab: ``apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-spa``.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -46,11 +47,23 @@ def extraer_texto_nativo(pdf: Path) -> list[str]:
     return [(pagina.extract_text() or "").strip() for pagina in reader.pages]
 
 
+# Pie de página que traen como texto nativo incluso los PDF escaneados.
+PIE_PAGINA_NATIVO = re.compile(
+    r"^\s*(\(\+57 1\).*|Bogotá D\.C\., Colombia|\S+@unal\.edu\.co|\[ Página \d+ de \d+ \]"
+    r"|Elaboró:.*|\|?\s*Dirección Nacional de Estrategia Digital)\s*$",
+    flags=re.MULTILINE,
+)
+
+
 def es_escaneado(paginas: list[str]) -> bool:
-    """Indica si el PDF no tiene suficiente texto nativo y requiere OCR."""
+    """Indica si el PDF no tiene suficiente texto nativo y requiere OCR.
+
+    El pie de página no se cuenta: algunos PDF escaneados lo traen como texto
+    seleccionable y, si se contara, parecerían tener texto nativo.
+    """
     if not paginas:
         return True
-    caracteres = sum(len(p) for p in paginas)
+    caracteres = sum(len(PIE_PAGINA_NATIVO.sub("", p).strip()) for p in paginas)
     return caracteres / len(paginas) < MIN_CARACTERES_POR_PAGINA
 
 
