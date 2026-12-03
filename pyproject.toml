@@ -5,6 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nombre_paquete"
 version = "0.1.0"
+authors = [{name = "autor1", email = "correo@correo.com"}]
+description = "Descripción del proyecto"
+requires-python = ">=3.10"
 authors = [{name = "Miguel Alejandro Bermúdez Claros", email = "mibermudezc@unal.edu.co"},
             {name = "Camilo Andrés Ortiz Morales", email = "caaortizmo@unal.edu.co"},
             {name = "José Ricardo Cepeda Cepeda", email = "jocepedac@unal.edu.co"}]
@@ -14,6 +17,7 @@ dependencies = [
     "numpy",
     "requests",
     "pypdf",
+    "pandas",
 ]
 
 [project.optional-dependencies]
@@ -22,6 +26,10 @@ ocr = [
     "pytesseract",
     "opencv-python-headless",
     "pillow",
+]
+nlp = [
+    "spacy>=3.8,<3.9",
+    "es-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl",
 ]
 
 [tool.setuptools.packages.find]

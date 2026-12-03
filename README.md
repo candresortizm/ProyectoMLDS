@@ -37,3 +37,24 @@ uv run python scripts/data_acquisition/main.py
 ```
 
 El script descarga los 25 PDF en `data/raw/pdf/`, guarda el texto de cada directriz en `data/raw/text/` y los metadatos (URL, hash SHA-256, páginas, método de extracción) en `data/raw/documentos.csv`. Opciones: `--sin-ocr`, `--forzar-ocr`, `--sobrescribir`.
+
+### Procesamiento de datos
+
+Limpieza, manejo de valores faltantes y transformación del texto extraído (código en `src/nombre_paquete/preprocessing/`):
+
+```bash
+uv sync --extra ocr --extra nlp   # incluye el modelo es_core_news_sm
+uv run python scripts/preprocessing/main.py --reextraer-ocr
+```
+
+En Colab: `!pip install -q -e ".[ocr,nlp]"` y `!python scripts/preprocessing/main.py --reextraer-ocr`.
+
+| Etapa | Qué hace | Módulo |
+| --- | --- | --- |
+| Limpieza | Unifica Unicode y tipografía, corrige errores del OCR, une palabras cortadas con guion, separa el encabezado (PARA/DE/FECHA/ASUNTO) del cuerpo, quita pies de página, viñetas, URL, correos y el preámbulo común a todas las directrices. | `cleaning.py` |
+| Valores faltantes | Detecta documentos sin texto útil (PDF escaneado leído sin OCR) y los vuelve a extraer con OCR; si no se puede, los marca `texto_disponible = False` y los excluye. Extrae título y fecha del encabezado e imputa los títulos faltantes con la lista de referencia (`titulo_imputado`). Descarta fragmentos vacíos. | `missing.py` |
+| Transformación | Fragmenta por títulos de sección (ventanas de ≤ 200 palabras) para los modelos semánticos y genera tokens normalizados, sin *stopwords* y lematizados (spaCy) para los modelos léxicos. | `transformation.py` |
+
+Salidas en `data/processed/`: `documentos.csv` (uno por directriz, con texto limpio y conteos), `chunks.csv` (fragmentos con `texto` y `tokens`) y `faltantes.csv` (faltantes antes y después del tratamiento).
+
+> **OCR en Windows:** si Tesseract no está en el `PATH` o no tiene el idioma español, agregue `C:\Program Files\Tesseract-OCR` al `PATH` y descargue [`spa.traineddata`](https://github.com/tesseract-ocr/tessdata/raw/main/spa.traineddata) en una carpeta apuntada por `TESSDATA_PREFIX`.
