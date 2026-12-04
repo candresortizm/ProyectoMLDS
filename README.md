@@ -36,15 +36,28 @@ uv sync --extra ocr
 uv run python scripts/data_acquisition/main.py
 ```
 
+o bien, con el uso de pip
+
+```bash
+pip install -q -e ".[ocr]"
+python scripts/data_acquisition/main.py
+```
+
 El script descarga los 25 PDF en `data/raw/pdf/`, guarda el texto de cada directriz en `data/raw/text/` y los metadatos (URL, hash SHA-256, páginas, método de extracción) en `data/raw/documentos.csv`. Opciones: `--sin-ocr`, `--forzar-ocr`, `--sobrescribir`.
 
 ### Procesamiento de datos
 
-Limpieza, manejo de valores faltantes y transformación del texto extraído (código en `src/nombre_paquete/preprocessing/`):
+Limpieza, manejo de valores faltantes y transformación del texto extraído (código en `src/rag_dned/preprocessing/`):
 
 ```bash
 uv sync --extra ocr --extra nlp   # incluye el modelo es_core_news_sm
 uv run python scripts/preprocessing/main.py --reextraer-ocr
+```
+o bien, con el uso de pip
+
+```bash
+pip install -q -e ".[ocr,nlp,eda]"
+python scripts/preprocessing/main.py --reextraer-ocr
 ```
 
 En Colab: `!pip install -q -e ".[ocr,nlp]"` y `!python scripts/preprocessing/main.py --reextraer-ocr`.

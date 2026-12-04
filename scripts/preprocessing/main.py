@@ -23,8 +23,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from nombre_paquete.database import cargar_corpus
-from nombre_paquete.preprocessing import (
+from rag_dned.database import cargar_corpus
+from rag_dned.preprocessing import (
     corregir_grafia,
     extraer_metadatos,
     fragmentar_por_secciones,

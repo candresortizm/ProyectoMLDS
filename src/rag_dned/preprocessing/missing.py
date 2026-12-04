@@ -111,7 +111,7 @@ def tiene_texto_suficiente(texto_limpio: str, minimo: int = MIN_CARACTERES_UTILE
 
 def reextraer_con_ocr(pdf: Path, destino_txt: Path) -> str | None:
     """Vuelve a extraer el texto de un PDF forzando OCR. ``None`` si no hay OCR."""
-    from nombre_paquete.database import extraer_texto
+    from rag_dned.database import extraer_texto
 
     try:
         texto, _ = extraer_texto(pdf, forzar_ocr=True)

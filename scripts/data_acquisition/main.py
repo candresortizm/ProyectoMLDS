@@ -19,7 +19,7 @@ import argparse
 import csv
 from pathlib import Path
 
-from nombre_paquete.database import cargar_corpus, descargar_directrices, extraer_corpus
+from rag_dned.database import cargar_corpus, descargar_directrices, extraer_corpus
 
 RAIZ = Path(__file__).resolve().parents[2]
 DATA_DIR = RAIZ / "data" / "raw"

@@ -15,7 +15,7 @@ from .missing import (
     reporte_faltantes,
     tiene_texto_suficiente,
 )
-from .transformation import fragmentar_por_secciones, normalizar, tokens_lexicos, unir_lineas
+from .transformation import fragmentar_por_secciones, normalizar, tokens_lexicos, unir_lineas, stopwords_es
 
 __all__ = [
     "corregir_grafia",
@@ -33,4 +33,5 @@ __all__ = [
     "normalizar",
     "tokens_lexicos",
     "unir_lineas",
+    "stopwords_es"
 ]
