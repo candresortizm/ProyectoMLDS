@@ -44,5 +44,13 @@ modelos = [
     "ipykernel",
 ]
 
+rag = [
+    "chromadb",
+    "groq",
+]
+dev = [
+    "pytest",
+]
+
 [tool.setuptools.packages.find]
 where = ["src/"]

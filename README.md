@@ -149,3 +149,51 @@ Salidas en `data/embeddings/`, listas para cargar en una base de datos vectorial
 * `manifest.json`: modelo, dimensión, métrica y fecha de generación.
 
 Las consultas deben codificarse con el mismo modelo y normalizadas, sin anteponer título.
+
+### RAG (preguntas y respuestas)
+
+Busca en ChromaDB los fragmentos más parecidos a la pregunta y un LLM de [Groq](https://console.groq.com) redacta la respuesta citando las directrices (código en `src/rag_dned/rag/`). Se puede usar con cualquiera de los dos modelos:
+
+| Modelo | `--modelo` | Qué es | Memoria medida al buscar (CPU, Windows) |
+| --- | --- | --- | --- |
+| Doc2Vec | `doc2vec` | Entrenado por nosotros sobre las directrices | ~400 MB |
+| Jina v2 es (por defecto) | `jina` | Preentrenado, mejor desempeño | ~1,6 GB (pico de ~3 GB al cargar) |
+
+Requiere haber corrido las etapas 1 y 2 (adquisición y procesamiento).
+
+```bash
+uv sync --extra ocr --extra nlp --extra eda --extra modelos --extra rag --extra dev
+
+uv run python scripts/training/train_doc2vec.py   # entrena Doc2Vec -> models/
+uv run python scripts/training/main.py            # vectores de Jina -> data/embeddings/
+uv run python scripts/rag/indexar.py              # carga ambos en ChromaDB -> data/chroma/
+```
+
+Para obtener respuestas redactadas, cree una clave en Groq y defínala como variable de entorno (no la guarde en el repositorio):
+
+```bash
+export GROQ_API_KEY="su_clave"          # Linux / macOS
+$env:GROQ_API_KEY = "su_clave"          # Windows PowerShell
+```
+
+```bash
+uv run python scripts/rag/preguntar.py "¿Puedo instalar Linux?"
+uv run python scripts/rag/preguntar.py "¿Puedo instalar Linux?" --modelo doc2vec
+uv run python scripts/rag/preguntar.py "¿Puedo instalar Linux?" --solo-buscar   # sin Groq
+```
+
+El modelo de Groq es `openai/gpt-oss-20b`; se puede cambiar con la variable `GROQ_MODEL`.
+
+**Para evaluar la recuperación** desde Python:
+
+```python
+from rag_dned.rag.embedders import crear_embedder
+from rag_dned.rag.pipeline import RAG
+
+rag = RAG(crear_embedder("doc2vec"))            # o "jina"
+fragmentos = rag.buscar("su consulta", k=142)   # ordenados de más a menos similar
+directrices = list(dict.fromkeys(f.num_directriz for f in fragmentos))  # ranking de directrices
+```
+
+Pruebas (no descargan modelos ni necesitan la clave): `uv run pytest`.
+
