@@ -33,6 +33,16 @@ eda = [
     "matplotlib",
     "wordcloud"
 ]
+modelos = [
+    "gensim>=4.3",
+    "sentence-transformers>=3.0",
+    # El código remoto de jina-embeddings-v2 importa transformers.onnx, eliminado en la v5.
+    "transformers>=4.40,<5",
+    "torch",
+    "matplotlib",
+    "seaborn",
+    "ipykernel",
+]
 
 [tool.setuptools.packages.find]
 where = ["src/"]
