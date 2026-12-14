@@ -152,12 +152,12 @@ Las consultas deben codificarse con el mismo modelo y normalizadas, sin antepone
 
 ### RAG (preguntas y respuestas)
 
-Busca en ChromaDB los fragmentos más parecidos a la pregunta y un LLM de [Groq](https://console.groq.com) redacta la respuesta citando las directrices (código en `src/rag_dned/rag/`). Se puede usar con cualquiera de los dos modelos:
+Busca en ChromaDB los fragmentos más parecidos a la pregunta y un LLM de [Groq](https://console.groq.com) redacta la respuesta citando las directrices (código en `src/rag_dned/rag/`). Se puede usar con varios modelos:
 
 | Modelo | `--modelo` | Qué es | Memoria medida al buscar (CPU, Windows) |
 | --- | --- | --- | --- |
 | Doc2Vec | `doc2vec` | Entrenado por nosotros sobre las directrices | ~400 MB |
-| Jina v2 es (por defecto) | `jina` | Preentrenado, mejor desempeño | ~1,6 GB (pico de ~3 GB al cargar) |
+| Jina v2 es | `jina` | Preentrenado, mejor desempeño | ~1,6 GB (pico de ~3 GB al cargar) |
 
 Requiere haber corrido las etapas 1 y 2 (adquisición y procesamiento).
 
@@ -183,6 +183,30 @@ uv run python scripts/rag/preguntar.py "¿Puedo instalar Linux?" --solo-buscar  
 ```
 
 El modelo de Groq es `openai/gpt-oss-20b`; se puede cambiar con la variable `GROQ_MODEL`.
+
+**e5-small** (`--modelo e5`, por defecto) es la opción recomendada para el despliegue: `multilingual-e5-small` en ONNX cuantizado, sin `torch`, ~490 MB de memoria pico. `minilm` es otra opción ligera. Ninguno necesita paso previo:
+
+```bash
+uv run python scripts/rag/indexar.py --modelo e5
+uv run python scripts/rag/preguntar.py "¿Puedo instalar Linux?" --solo-buscar
+uv run python scripts/rag/preguntar.py "¿Puedo instalar Linux?" --solo-buscar --hibrido   # con BM25
+```
+
+### Interfaz web (Streamlit)
+
+```bash
+uv run --extra app streamlit run app/streamlit_app.py
+```
+
+Usa los datos de `app/datos/`, así que no necesita las etapas anteriores. Para publicarla en la nube gratuita ver [`docs/deployment/deploymentdoc.md`](docs/deployment/deploymentdoc.md).
+
+### Evaluación de la recuperación
+
+```bash
+uv run python scripts/evaluation/main.py   # BM25, Doc2Vec, MiniLM, e5, híbridos y Jina
+```
+
+Calcula Recall@k, MRR@k, nDCG@k y HR@k sobre 50 consultas. Requiere haber entrenado Doc2Vec y generado los vectores de Jina. Resultados y elección del modelo en [`docs/modeling/model_report.md`](docs/modeling/model_report.md).
 
 **Para evaluar la recuperación** desde Python:
 

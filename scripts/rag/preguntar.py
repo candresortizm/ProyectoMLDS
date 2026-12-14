@@ -7,6 +7,7 @@ Uso (desde la raíz del repositorio):
 
     uv run python scripts/rag/preguntar.py "¿Puedo instalar Linux?"
     uv run python scripts/rag/preguntar.py "¿Puedo instalar Linux?" --modelo doc2vec --solo-buscar
+    uv run python scripts/rag/preguntar.py "¿Puedo instalar Linux?" --hibrido
 """
 
 from __future__ import annotations
@@ -23,12 +24,13 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("pregunta")
-    parser.add_argument("--modelo", choices=list(EMBEDDERS), default="jina")
+    parser.add_argument("--modelo", choices=list(EMBEDDERS), default="e5")
+    parser.add_argument("--hibrido", action="store_true", help="fusionar el embedding con BM25")
     parser.add_argument("--k", type=int, default=5, help="número de fragmentos a recuperar")
     parser.add_argument("--solo-buscar", action="store_true", help="no usar Groq; solo mostrar fragmentos")
     args = parser.parse_args()
 
-    rag = RAG(crear_embedder(args.modelo))
+    rag = RAG(crear_embedder(args.modelo), hibrido=args.hibrido)
     try:
         if args.solo_buscar:
             fuentes = rag.buscar(args.pregunta, args.k)

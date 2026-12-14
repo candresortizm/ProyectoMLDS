@@ -47,6 +47,18 @@ modelos = [
 rag = [
     "chromadb",
     "groq",
+    # MiniLM en ONNX (sin torch)
+    "onnxruntime",
+    "tokenizers",
+    "huggingface-hub",
+]
+# Interfaz web. En la nube se instala app/requirements.txt.
+app = [
+    "streamlit",
+    "onnxruntime",
+    "tokenizers",
+    "huggingface-hub",
+    "groq",
 ]
 dev = [
     "pytest",

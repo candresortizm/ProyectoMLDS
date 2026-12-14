@@ -36,6 +36,17 @@ Como referencia, un buscador aleatorio obtendría HR@1 = 0,04 y HR@5 = 0,20.
 | *Todas, sin título antepuesto* | *0,40* | *0,62* | *0,74* | *0,556* |
 | *Modelo entrenado (Jina v2 es), para comparar* | *0,80* | *0,96* | *0,98* | *0,881* |
 
+### Referencia léxica BM25
+
+El charter define la búsqueda léxica como la referencia a superar. Con las mismas 50 consultas (`scripts/evaluation/main.py`):
+
+| Modelo | HR@1 | HR@3 | HR@5 | MRR |
+| --- | --- | --- | --- | --- |
+| BM25 | 0,74 | 0,86 | 0,92 | 0,808 |
+| Doc2Vec | 0,46 | 0,68 | 0,82 | 0,610 |
+
+BM25 supera con claridad a Doc2Vec (14 consultas a favor y 0 en contra, p < 0,001), así que es la referencia exigente para los modelos finales ([`model_report.md`](model_report.md)). Las cifras de Doc2Vec difieren de las de la tabla anterior, obtenidas en otro equipo.
+
 ## Análisis de los resultados
 
 **Fortalezas**

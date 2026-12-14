@@ -91,7 +91,47 @@ class EmbedderDoc2Vec:
         return vectorizar_consulta(self._cargar(), texto)
 
 
-EMBEDDERS: dict[str, type] = {clase.nombre: clase for clase in (EmbedderDoc2Vec, EmbedderJina)}
+class EmbedderMiniLM:
+    """MiniLM multilingüe en ONNX: ligero, calcula los vectores al pedir el corpus."""
+
+    nombre = "minilm"
+
+    def __init__(self, chunks_csv: Path = CHUNKS_CSV):
+        self.chunks_csv = Path(chunks_csv)
+        self._modelo = None
+
+    def _cargar(self):
+        if self._modelo is None:
+            from rag_dned.models.minilm import MiniLM
+
+            self._modelo = MiniLM()
+        return self._modelo
+
+    def corpus(self) -> tuple[pd.DataFrame, np.ndarray]:
+        from rag_dned.models.minilm import vectorizar_chunks
+
+        return vectorizar_chunks(self._cargar(), pd.read_csv(self.chunks_csv))
+
+    def consulta(self, texto: str) -> np.ndarray:
+        return self._cargar().codificar_consulta(texto)
+
+
+class EmbedderE5(EmbedderMiniLM):
+    """multilingual-e5-small en ONNX: el modelo ligero por defecto."""
+
+    nombre = "e5"
+
+    def _cargar(self):
+        if self._modelo is None:
+            from rag_dned.models.e5 import E5Small
+
+            self._modelo = E5Small()
+        return self._modelo
+
+
+EMBEDDERS: dict[str, type] = {
+    clase.nombre: clase for clase in (EmbedderDoc2Vec, EmbedderJina, EmbedderMiniLM, EmbedderE5)
+}
 
 
 def crear_embedder(nombre: str) -> Embedder:
