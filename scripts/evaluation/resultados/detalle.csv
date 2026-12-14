@@ -1,0 +1,351 @@
+modelo,num_directriz,tipo,consulta,predicha,rank
+bm25,1,literal,Alquiler de elementos informáticos por menos de una semana y elementos consumibles como cables y memorias,1,1
+bm25,1,parafraseada,¿Necesito concepto técnico para comprar cámaras fotográficas o gafas de realidad virtual?,1,1
+bm25,2,literal,Adquisición de licencias de software específicas para una dependencia,2,1
+bm25,2,parafraseada,Quiero comprar la licencia de un programa especializado que solo usará mi facultad,18,3
+bm25,3,literal,Actualización del sistema operativo Windows y de la herramienta Office,13,2
+bm25,3,parafraseada,¿Es un riesgo de seguridad seguir usando versiones viejas de Office en los computadores?,13,2
+bm25,4,literal,"Análisis de viabilidad con requerimientos funcionales, no funcionales y costo total de propiedad TCO",4,1
+bm25,4,parafraseada,¿Cómo justifico técnicamente un proyecto de software antes de contratarlo?,25,5
+bm25,5,literal,Adquisición de servidores y su incorporación a la plataforma de virtualización,5,1
+bm25,5,parafraseada,Mi dependencia necesita comprar una máquina física para alojar una aplicación,15,22
+bm25,6,literal,"Desarrollo e implementación de soluciones informáticas, prueba piloto y gestión de cambio",6,1
+bm25,6,parafraseada,¿Qué pasos debo seguir antes de poner en producción un nuevo sistema de información?,6,1
+bm25,7,literal,Contrato de soporte y mantenimiento con tiempos de atención según la prioridad del incidente,7,1
+bm25,7,parafraseada,¿Cuánto tiempo tiene el proveedor para resolver una falla urgente de la aplicación?,7,1
+bm25,8,literal,Acuerdos de niveles de servicio ANS para los servicios alojados en las secciones de TI,8,1
+bm25,8,parafraseada,¿Qué debe contener el documento que fija la calidad de servicio de una aplicación hospedada en la sede?,8,1
+bm25,9,literal,Soluciones de gestión unificada de amenazas para la seguridad de las redes de datos,9,1
+bm25,9,parafraseada,Requisitos para comprar un firewall que proteja la red de la sede,9,1
+bm25,10,literal,Definición y lineamientos para el uso de software libre,18,2
+bm25,10,parafraseada,¿Puedo instalar Linux y programas de código abierto en los equipos de la universidad?,18,7
+bm25,11,literal,Concepto técnico para la selección de contratistas que prestan servicios de informática y comunicaciones,11,1
+bm25,11,parafraseada,Voy a contratar a una persona para dar soporte de sistemas: ¿qué requisito técnico necesito?,11,1
+bm25,12,literal,Servicio telefónico institucional con tecnología IP y SIP,12,1
+bm25,12,parafraseada,¿Se pueden comprar teléfonos análogos para una oficina?,12,1
+bm25,13,literal,"Requisitos mínimos de hardware para Windows: memoria, disco duro y procesador compatible con PAE",13,1
+bm25,13,parafraseada,Fin del soporte de Microsoft para versiones antiguas de Windows en los equipos de escritorio,13,1
+bm25,14,literal,Mantenimiento y nuevos proyectos de cableado estructurado bajo estándares ANSI y TIA,14,1
+bm25,14,parafraseada,Vamos a ampliar los puntos de red de un edificio: ¿qué planos y pruebas debo entregar?,24,3
+bm25,15,literal,Nivel de obsolescencia de los equipos de cómputo y concepto técnico para su retiro,15,1
+bm25,15,parafraseada,¿Cuándo se considera que un computador ya no sirve y se puede dar de baja?,15,1
+bm25,16,literal,Política de copias de seguridad backups y pruebas de restauración de la información,16,1
+bm25,16,parafraseada,¿Cómo se deben enviar por mensajería discos con información confidencial?,16,1
+bm25,17,literal,Implementación de aplicaciones para dispositivos móviles,17,1
+bm25,17,parafraseada,Queremos publicar una app para celulares que use el usuario institucional para iniciar sesión,25,16
+bm25,18,literal,"Clasificación del licenciamiento de software: perpetuo, por suscripción y tipo campus",18,1
+bm25,18,parafraseada,¿Qué sanción hay por instalar software pirata en un computador de la universidad?,18,1
+bm25,19,literal,Sistema EasyPOS para puntos de venta presenciales,19,1
+bm25,19,parafraseada,Requisitos del software de caja para la cafetería o la tienda universitaria,20,5
+bm25,20,literal,Carné institucional con tarjeta inteligente y código de barras,20,1
+bm25,20,parafraseada,¿Qué datos debe llevar impresos el documento de identificación de un estudiante?,20,1
+bm25,21,literal,Renting de equipos de cómputo con contrato de renting total,21,1
+bm25,21,parafraseada,Condiciones para alquilar computadores en lugar de comprarlos,16,21
+bm25,22,literal,Control de acceso a los activos de información según perfiles de usuario,22,1
+bm25,22,parafraseada,¿Cuándo se desactiva la cuenta de un contratista que termina su vínculo con la universidad?,22,1
+bm25,23,literal,"Comunicaciones unificadas: mensajería, telefonía, videoconferencia y colaboración",23,1
+bm25,23,parafraseada,"¿Qué plataforma usa la universidad para correo, chat y reuniones virtuales?",23,1
+bm25,24,literal,"Aulas híbridas con cámara PTZ, pantalla interactiva y barra de sonido",24,1
+bm25,24,parafraseada,Equipos para dictar clases presenciales y virtuales al mismo tiempo,19,5
+bm25,25,literal,"Compra de computadores, impresoras y escáneres con Windows 11 y antivirus institucional",25,1
+bm25,25,parafraseada,¿Qué especificaciones debe tener un computador nuevo para un profesor?,15,3
+doc2vec,1,literal,Alquiler de elementos informáticos por menos de una semana y elementos consumibles como cables y memorias,1,1
+doc2vec,1,parafraseada,¿Necesito concepto técnico para comprar cámaras fotográficas o gafas de realidad virtual?,24,2
+doc2vec,2,literal,Adquisición de licencias de software específicas para una dependencia,18,2
+doc2vec,2,parafraseada,Quiero comprar la licencia de un programa especializado que solo usará mi facultad,13,6
+doc2vec,3,literal,Actualización del sistema operativo Windows y de la herramienta Office,13,3
+doc2vec,3,parafraseada,¿Es un riesgo de seguridad seguir usando versiones viejas de Office en los computadores?,13,4
+doc2vec,4,literal,"Análisis de viabilidad con requerimientos funcionales, no funcionales y costo total de propiedad TCO",6,4
+doc2vec,4,parafraseada,¿Cómo justifico técnicamente un proyecto de software antes de contratarlo?,25,4
+doc2vec,5,literal,Adquisición de servidores y su incorporación a la plataforma de virtualización,5,1
+doc2vec,5,parafraseada,Mi dependencia necesita comprar una máquina física para alojar una aplicación,24,14
+doc2vec,6,literal,"Desarrollo e implementación de soluciones informáticas, prueba piloto y gestión de cambio",6,1
+doc2vec,6,parafraseada,¿Qué pasos debo seguir antes de poner en producción un nuevo sistema de información?,19,4
+doc2vec,7,literal,Contrato de soporte y mantenimiento con tiempos de atención según la prioridad del incidente,7,1
+doc2vec,7,parafraseada,¿Cuánto tiempo tiene el proveedor para resolver una falla urgente de la aplicación?,7,1
+doc2vec,8,literal,Acuerdos de niveles de servicio ANS para los servicios alojados en las secciones de TI,20,2
+doc2vec,8,parafraseada,¿Qué debe contener el documento que fija la calidad de servicio de una aplicación hospedada en la sede?,7,6
+doc2vec,9,literal,Soluciones de gestión unificada de amenazas para la seguridad de las redes de datos,20,6
+doc2vec,9,parafraseada,Requisitos para comprar un firewall que proteja la red de la sede,16,15
+doc2vec,10,literal,Definición y lineamientos para el uso de software libre,18,3
+doc2vec,10,parafraseada,¿Puedo instalar Linux y programas de código abierto en los equipos de la universidad?,18,9
+doc2vec,11,literal,Concepto técnico para la selección de contratistas que prestan servicios de informática y comunicaciones,11,1
+doc2vec,11,parafraseada,Voy a contratar a una persona para dar soporte de sistemas: ¿qué requisito técnico necesito?,21,5
+doc2vec,12,literal,Servicio telefónico institucional con tecnología IP y SIP,20,2
+doc2vec,12,parafraseada,¿Se pueden comprar teléfonos análogos para una oficina?,12,1
+doc2vec,13,literal,"Requisitos mínimos de hardware para Windows: memoria, disco duro y procesador compatible con PAE",13,1
+doc2vec,13,parafraseada,Fin del soporte de Microsoft para versiones antiguas de Windows en los equipos de escritorio,13,1
+doc2vec,14,literal,Mantenimiento y nuevos proyectos de cableado estructurado bajo estándares ANSI y TIA,14,1
+doc2vec,14,parafraseada,Vamos a ampliar los puntos de red de un edificio: ¿qué planos y pruebas debo entregar?,24,2
+doc2vec,15,literal,Nivel de obsolescencia de los equipos de cómputo y concepto técnico para su retiro,15,1
+doc2vec,15,parafraseada,¿Cuándo se considera que un computador ya no sirve y se puede dar de baja?,15,1
+doc2vec,16,literal,Política de copias de seguridad backups y pruebas de restauración de la información,16,1
+doc2vec,16,parafraseada,¿Cómo se deben enviar por mensajería discos con información confidencial?,16,1
+doc2vec,17,literal,Implementación de aplicaciones para dispositivos móviles,17,1
+doc2vec,17,parafraseada,Queremos publicar una app para celulares que use el usuario institucional para iniciar sesión,20,17
+doc2vec,18,literal,"Clasificación del licenciamiento de software: perpetuo, por suscripción y tipo campus",18,1
+doc2vec,18,parafraseada,¿Qué sanción hay por instalar software pirata en un computador de la universidad?,18,1
+doc2vec,19,literal,Sistema EasyPOS para puntos de venta presenciales,19,1
+doc2vec,19,parafraseada,Requisitos del software de caja para la cafetería o la tienda universitaria,24,2
+doc2vec,20,literal,Carné institucional con tarjeta inteligente y código de barras,20,1
+doc2vec,20,parafraseada,¿Qué datos debe llevar impresos el documento de identificación de un estudiante?,14,5
+doc2vec,21,literal,Renting de equipos de cómputo con contrato de renting total,18,2
+doc2vec,21,parafraseada,Condiciones para alquilar computadores en lugar de comprarlos,16,10
+doc2vec,22,literal,Control de acceso a los activos de información según perfiles de usuario,22,1
+doc2vec,22,parafraseada,¿Cuándo se desactiva la cuenta de un contratista que termina su vínculo con la universidad?,20,4
+doc2vec,23,literal,"Comunicaciones unificadas: mensajería, telefonía, videoconferencia y colaboración",23,1
+doc2vec,23,parafraseada,"¿Qué plataforma usa la universidad para correo, chat y reuniones virtuales?",23,1
+doc2vec,24,literal,"Aulas híbridas con cámara PTZ, pantalla interactiva y barra de sonido",24,1
+doc2vec,24,parafraseada,Equipos para dictar clases presenciales y virtuales al mismo tiempo,19,3
+doc2vec,25,literal,"Compra de computadores, impresoras y escáneres con Windows 11 y antivirus institucional",21,3
+doc2vec,25,parafraseada,¿Qué especificaciones debe tener un computador nuevo para un profesor?,10,8
+minilm,1,literal,Alquiler de elementos informáticos por menos de una semana y elementos consumibles como cables y memorias,1,1
+minilm,1,parafraseada,¿Necesito concepto técnico para comprar cámaras fotográficas o gafas de realidad virtual?,24,2
+minilm,2,literal,Adquisición de licencias de software específicas para una dependencia,18,2
+minilm,2,parafraseada,Quiero comprar la licencia de un programa especializado que solo usará mi facultad,2,1
+minilm,3,literal,Actualización del sistema operativo Windows y de la herramienta Office,3,1
+minilm,3,parafraseada,¿Es un riesgo de seguridad seguir usando versiones viejas de Office en los computadores?,3,1
+minilm,4,literal,"Análisis de viabilidad con requerimientos funcionales, no funcionales y costo total de propiedad TCO",4,1
+minilm,4,parafraseada,¿Cómo justifico técnicamente un proyecto de software antes de contratarlo?,18,3
+minilm,5,literal,Adquisición de servidores y su incorporación a la plataforma de virtualización,5,1
+minilm,5,parafraseada,Mi dependencia necesita comprar una máquina física para alojar una aplicación,25,17
+minilm,6,literal,"Desarrollo e implementación de soluciones informáticas, prueba piloto y gestión de cambio",6,1
+minilm,6,parafraseada,¿Qué pasos debo seguir antes de poner en producción un nuevo sistema de información?,6,1
+minilm,7,literal,Contrato de soporte y mantenimiento con tiempos de atención según la prioridad del incidente,7,1
+minilm,7,parafraseada,¿Cuánto tiempo tiene el proveedor para resolver una falla urgente de la aplicación?,24,2
+minilm,8,literal,Acuerdos de niveles de servicio ANS para los servicios alojados en las secciones de TI,8,1
+minilm,8,parafraseada,¿Qué debe contener el documento que fija la calidad de servicio de una aplicación hospedada en la sede?,7,2
+minilm,9,literal,Soluciones de gestión unificada de amenazas para la seguridad de las redes de datos,9,1
+minilm,9,parafraseada,Requisitos para comprar un firewall que proteja la red de la sede,9,1
+minilm,10,literal,Definición y lineamientos para el uso de software libre,10,1
+minilm,10,parafraseada,¿Puedo instalar Linux y programas de código abierto en los equipos de la universidad?,10,1
+minilm,11,literal,Concepto técnico para la selección de contratistas que prestan servicios de informática y comunicaciones,11,1
+minilm,11,parafraseada,Voy a contratar a una persona para dar soporte de sistemas: ¿qué requisito técnico necesito?,11,1
+minilm,12,literal,Servicio telefónico institucional con tecnología IP y SIP,12,1
+minilm,12,parafraseada,¿Se pueden comprar teléfonos análogos para una oficina?,12,1
+minilm,13,literal,"Requisitos mínimos de hardware para Windows: memoria, disco duro y procesador compatible con PAE",13,1
+minilm,13,parafraseada,Fin del soporte de Microsoft para versiones antiguas de Windows en los equipos de escritorio,13,1
+minilm,14,literal,Mantenimiento y nuevos proyectos de cableado estructurado bajo estándares ANSI y TIA,14,1
+minilm,14,parafraseada,Vamos a ampliar los puntos de red de un edificio: ¿qué planos y pruebas debo entregar?,14,1
+minilm,15,literal,Nivel de obsolescencia de los equipos de cómputo y concepto técnico para su retiro,15,1
+minilm,15,parafraseada,¿Cuándo se considera que un computador ya no sirve y se puede dar de baja?,3,3
+minilm,16,literal,Política de copias de seguridad backups y pruebas de restauración de la información,16,1
+minilm,16,parafraseada,¿Cómo se deben enviar por mensajería discos con información confidencial?,16,1
+minilm,17,literal,Implementación de aplicaciones para dispositivos móviles,17,1
+minilm,17,parafraseada,Queremos publicar una app para celulares que use el usuario institucional para iniciar sesión,17,1
+minilm,18,literal,"Clasificación del licenciamiento de software: perpetuo, por suscripción y tipo campus",18,1
+minilm,18,parafraseada,¿Qué sanción hay por instalar software pirata en un computador de la universidad?,18,1
+minilm,19,literal,Sistema EasyPOS para puntos de venta presenciales,19,1
+minilm,19,parafraseada,Requisitos del software de caja para la cafetería o la tienda universitaria,18,3
+minilm,20,literal,Carné institucional con tarjeta inteligente y código de barras,20,1
+minilm,20,parafraseada,¿Qué datos debe llevar impresos el documento de identificación de un estudiante?,22,2
+minilm,21,literal,Renting de equipos de cómputo con contrato de renting total,21,1
+minilm,21,parafraseada,Condiciones para alquilar computadores en lugar de comprarlos,13,7
+minilm,22,literal,Control de acceso a los activos de información según perfiles de usuario,22,1
+minilm,22,parafraseada,¿Cuándo se desactiva la cuenta de un contratista que termina su vínculo con la universidad?,15,5
+minilm,23,literal,"Comunicaciones unificadas: mensajería, telefonía, videoconferencia y colaboración",23,1
+minilm,23,parafraseada,"¿Qué plataforma usa la universidad para correo, chat y reuniones virtuales?",23,1
+minilm,24,literal,"Aulas híbridas con cámara PTZ, pantalla interactiva y barra de sonido",24,1
+minilm,24,parafraseada,Equipos para dictar clases presenciales y virtuales al mismo tiempo,5,5
+minilm,25,literal,"Compra de computadores, impresoras y escáneres con Windows 11 y antivirus institucional",25,1
+minilm,25,parafraseada,¿Qué especificaciones debe tener un computador nuevo para un profesor?,24,3
+minilm+bm25,1,literal,Alquiler de elementos informáticos por menos de una semana y elementos consumibles como cables y memorias,1,1
+minilm+bm25,1,parafraseada,¿Necesito concepto técnico para comprar cámaras fotográficas o gafas de realidad virtual?,1,1
+minilm+bm25,2,literal,Adquisición de licencias de software específicas para una dependencia,2,1
+minilm+bm25,2,parafraseada,Quiero comprar la licencia de un programa especializado que solo usará mi facultad,2,1
+minilm+bm25,3,literal,Actualización del sistema operativo Windows y de la herramienta Office,3,1
+minilm+bm25,3,parafraseada,¿Es un riesgo de seguridad seguir usando versiones viejas de Office en los computadores?,3,1
+minilm+bm25,4,literal,"Análisis de viabilidad con requerimientos funcionales, no funcionales y costo total de propiedad TCO",4,1
+minilm+bm25,4,parafraseada,¿Cómo justifico técnicamente un proyecto de software antes de contratarlo?,10,4
+minilm+bm25,5,literal,Adquisición de servidores y su incorporación a la plataforma de virtualización,5,1
+minilm+bm25,5,parafraseada,Mi dependencia necesita comprar una máquina física para alojar una aplicación,25,24
+minilm+bm25,6,literal,"Desarrollo e implementación de soluciones informáticas, prueba piloto y gestión de cambio",6,1
+minilm+bm25,6,parafraseada,¿Qué pasos debo seguir antes de poner en producción un nuevo sistema de información?,6,1
+minilm+bm25,7,literal,Contrato de soporte y mantenimiento con tiempos de atención según la prioridad del incidente,7,1
+minilm+bm25,7,parafraseada,¿Cuánto tiempo tiene el proveedor para resolver una falla urgente de la aplicación?,7,1
+minilm+bm25,8,literal,Acuerdos de niveles de servicio ANS para los servicios alojados en las secciones de TI,8,1
+minilm+bm25,8,parafraseada,¿Qué debe contener el documento que fija la calidad de servicio de una aplicación hospedada en la sede?,8,1
+minilm+bm25,9,literal,Soluciones de gestión unificada de amenazas para la seguridad de las redes de datos,9,1
+minilm+bm25,9,parafraseada,Requisitos para comprar un firewall que proteja la red de la sede,9,1
+minilm+bm25,10,literal,Definición y lineamientos para el uso de software libre,10,1
+minilm+bm25,10,parafraseada,¿Puedo instalar Linux y programas de código abierto en los equipos de la universidad?,10,1
+minilm+bm25,11,literal,Concepto técnico para la selección de contratistas que prestan servicios de informática y comunicaciones,11,1
+minilm+bm25,11,parafraseada,Voy a contratar a una persona para dar soporte de sistemas: ¿qué requisito técnico necesito?,11,1
+minilm+bm25,12,literal,Servicio telefónico institucional con tecnología IP y SIP,12,1
+minilm+bm25,12,parafraseada,¿Se pueden comprar teléfonos análogos para una oficina?,12,1
+minilm+bm25,13,literal,"Requisitos mínimos de hardware para Windows: memoria, disco duro y procesador compatible con PAE",13,1
+minilm+bm25,13,parafraseada,Fin del soporte de Microsoft para versiones antiguas de Windows en los equipos de escritorio,3,2
+minilm+bm25,14,literal,Mantenimiento y nuevos proyectos de cableado estructurado bajo estándares ANSI y TIA,14,1
+minilm+bm25,14,parafraseada,Vamos a ampliar los puntos de red de un edificio: ¿qué planos y pruebas debo entregar?,14,1
+minilm+bm25,15,literal,Nivel de obsolescencia de los equipos de cómputo y concepto técnico para su retiro,15,1
+minilm+bm25,15,parafraseada,¿Cuándo se considera que un computador ya no sirve y se puede dar de baja?,15,1
+minilm+bm25,16,literal,Política de copias de seguridad backups y pruebas de restauración de la información,16,1
+minilm+bm25,16,parafraseada,¿Cómo se deben enviar por mensajería discos con información confidencial?,16,1
+minilm+bm25,17,literal,Implementación de aplicaciones para dispositivos móviles,17,1
+minilm+bm25,17,parafraseada,Queremos publicar una app para celulares que use el usuario institucional para iniciar sesión,23,5
+minilm+bm25,18,literal,"Clasificación del licenciamiento de software: perpetuo, por suscripción y tipo campus",18,1
+minilm+bm25,18,parafraseada,¿Qué sanción hay por instalar software pirata en un computador de la universidad?,18,1
+minilm+bm25,19,literal,Sistema EasyPOS para puntos de venta presenciales,19,1
+minilm+bm25,19,parafraseada,Requisitos del software de caja para la cafetería o la tienda universitaria,18,2
+minilm+bm25,20,literal,Carné institucional con tarjeta inteligente y código de barras,20,1
+minilm+bm25,20,parafraseada,¿Qué datos debe llevar impresos el documento de identificación de un estudiante?,22,2
+minilm+bm25,21,literal,Renting de equipos de cómputo con contrato de renting total,21,1
+minilm+bm25,21,parafraseada,Condiciones para alquilar computadores en lugar de comprarlos,25,3
+minilm+bm25,22,literal,Control de acceso a los activos de información según perfiles de usuario,22,1
+minilm+bm25,22,parafraseada,¿Cuándo se desactiva la cuenta de un contratista que termina su vínculo con la universidad?,22,1
+minilm+bm25,23,literal,"Comunicaciones unificadas: mensajería, telefonía, videoconferencia y colaboración",23,1
+minilm+bm25,23,parafraseada,"¿Qué plataforma usa la universidad para correo, chat y reuniones virtuales?",23,1
+minilm+bm25,24,literal,"Aulas híbridas con cámara PTZ, pantalla interactiva y barra de sonido",24,1
+minilm+bm25,24,parafraseada,Equipos para dictar clases presenciales y virtuales al mismo tiempo,1,6
+minilm+bm25,25,literal,"Compra de computadores, impresoras y escáneres con Windows 11 y antivirus institucional",25,1
+minilm+bm25,25,parafraseada,¿Qué especificaciones debe tener un computador nuevo para un profesor?,25,1
+e5,1,literal,Alquiler de elementos informáticos por menos de una semana y elementos consumibles como cables y memorias,1,1
+e5,1,parafraseada,¿Necesito concepto técnico para comprar cámaras fotográficas o gafas de realidad virtual?,1,1
+e5,2,literal,Adquisición de licencias de software específicas para una dependencia,2,1
+e5,2,parafraseada,Quiero comprar la licencia de un programa especializado que solo usará mi facultad,18,2
+e5,3,literal,Actualización del sistema operativo Windows y de la herramienta Office,3,1
+e5,3,parafraseada,¿Es un riesgo de seguridad seguir usando versiones viejas de Office en los computadores?,3,1
+e5,4,literal,"Análisis de viabilidad con requerimientos funcionales, no funcionales y costo total de propiedad TCO",4,1
+e5,4,parafraseada,¿Cómo justifico técnicamente un proyecto de software antes de contratarlo?,18,6
+e5,5,literal,Adquisición de servidores y su incorporación a la plataforma de virtualización,5,1
+e5,5,parafraseada,Mi dependencia necesita comprar una máquina física para alojar una aplicación,25,8
+e5,6,literal,"Desarrollo e implementación de soluciones informáticas, prueba piloto y gestión de cambio",6,1
+e5,6,parafraseada,¿Qué pasos debo seguir antes de poner en producción un nuevo sistema de información?,6,1
+e5,7,literal,Contrato de soporte y mantenimiento con tiempos de atención según la prioridad del incidente,7,1
+e5,7,parafraseada,¿Cuánto tiempo tiene el proveedor para resolver una falla urgente de la aplicación?,7,1
+e5,8,literal,Acuerdos de niveles de servicio ANS para los servicios alojados en las secciones de TI,8,1
+e5,8,parafraseada,¿Qué debe contener el documento que fija la calidad de servicio de una aplicación hospedada en la sede?,8,1
+e5,9,literal,Soluciones de gestión unificada de amenazas para la seguridad de las redes de datos,9,1
+e5,9,parafraseada,Requisitos para comprar un firewall que proteja la red de la sede,9,1
+e5,10,literal,Definición y lineamientos para el uso de software libre,10,1
+e5,10,parafraseada,¿Puedo instalar Linux y programas de código abierto en los equipos de la universidad?,10,1
+e5,11,literal,Concepto técnico para la selección de contratistas que prestan servicios de informática y comunicaciones,11,1
+e5,11,parafraseada,Voy a contratar a una persona para dar soporte de sistemas: ¿qué requisito técnico necesito?,1,3
+e5,12,literal,Servicio telefónico institucional con tecnología IP y SIP,12,1
+e5,12,parafraseada,¿Se pueden comprar teléfonos análogos para una oficina?,12,1
+e5,13,literal,"Requisitos mínimos de hardware para Windows: memoria, disco duro y procesador compatible con PAE",13,1
+e5,13,parafraseada,Fin del soporte de Microsoft para versiones antiguas de Windows en los equipos de escritorio,13,1
+e5,14,literal,Mantenimiento y nuevos proyectos de cableado estructurado bajo estándares ANSI y TIA,14,1
+e5,14,parafraseada,Vamos a ampliar los puntos de red de un edificio: ¿qué planos y pruebas debo entregar?,14,1
+e5,15,literal,Nivel de obsolescencia de los equipos de cómputo y concepto técnico para su retiro,15,1
+e5,15,parafraseada,¿Cuándo se considera que un computador ya no sirve y se puede dar de baja?,15,1
+e5,16,literal,Política de copias de seguridad backups y pruebas de restauración de la información,16,1
+e5,16,parafraseada,¿Cómo se deben enviar por mensajería discos con información confidencial?,16,1
+e5,17,literal,Implementación de aplicaciones para dispositivos móviles,17,1
+e5,17,parafraseada,Queremos publicar una app para celulares que use el usuario institucional para iniciar sesión,17,1
+e5,18,literal,"Clasificación del licenciamiento de software: perpetuo, por suscripción y tipo campus",18,1
+e5,18,parafraseada,¿Qué sanción hay por instalar software pirata en un computador de la universidad?,18,1
+e5,19,literal,Sistema EasyPOS para puntos de venta presenciales,19,1
+e5,19,parafraseada,Requisitos del software de caja para la cafetería o la tienda universitaria,18,3
+e5,20,literal,Carné institucional con tarjeta inteligente y código de barras,20,1
+e5,20,parafraseada,¿Qué datos debe llevar impresos el documento de identificación de un estudiante?,20,1
+e5,21,literal,Renting de equipos de cómputo con contrato de renting total,21,1
+e5,21,parafraseada,Condiciones para alquilar computadores en lugar de comprarlos,25,3
+e5,22,literal,Control de acceso a los activos de información según perfiles de usuario,22,1
+e5,22,parafraseada,¿Cuándo se desactiva la cuenta de un contratista que termina su vínculo con la universidad?,22,1
+e5,23,literal,"Comunicaciones unificadas: mensajería, telefonía, videoconferencia y colaboración",23,1
+e5,23,parafraseada,"¿Qué plataforma usa la universidad para correo, chat y reuniones virtuales?",23,1
+e5,24,literal,"Aulas híbridas con cámara PTZ, pantalla interactiva y barra de sonido",24,1
+e5,24,parafraseada,Equipos para dictar clases presenciales y virtuales al mismo tiempo,1,2
+e5,25,literal,"Compra de computadores, impresoras y escáneres con Windows 11 y antivirus institucional",25,1
+e5,25,parafraseada,¿Qué especificaciones debe tener un computador nuevo para un profesor?,25,1
+e5+bm25,1,literal,Alquiler de elementos informáticos por menos de una semana y elementos consumibles como cables y memorias,1,1
+e5+bm25,1,parafraseada,¿Necesito concepto técnico para comprar cámaras fotográficas o gafas de realidad virtual?,1,1
+e5+bm25,2,literal,Adquisición de licencias de software específicas para una dependencia,2,1
+e5+bm25,2,parafraseada,Quiero comprar la licencia de un programa especializado que solo usará mi facultad,25,2
+e5+bm25,3,literal,Actualización del sistema operativo Windows y de la herramienta Office,3,1
+e5+bm25,3,parafraseada,¿Es un riesgo de seguridad seguir usando versiones viejas de Office en los computadores?,13,2
+e5+bm25,4,literal,"Análisis de viabilidad con requerimientos funcionales, no funcionales y costo total de propiedad TCO",4,1
+e5+bm25,4,parafraseada,¿Cómo justifico técnicamente un proyecto de software antes de contratarlo?,6,6
+e5+bm25,5,literal,Adquisición de servidores y su incorporación a la plataforma de virtualización,5,1
+e5+bm25,5,parafraseada,Mi dependencia necesita comprar una máquina física para alojar una aplicación,25,19
+e5+bm25,6,literal,"Desarrollo e implementación de soluciones informáticas, prueba piloto y gestión de cambio",6,1
+e5+bm25,6,parafraseada,¿Qué pasos debo seguir antes de poner en producción un nuevo sistema de información?,6,1
+e5+bm25,7,literal,Contrato de soporte y mantenimiento con tiempos de atención según la prioridad del incidente,7,1
+e5+bm25,7,parafraseada,¿Cuánto tiempo tiene el proveedor para resolver una falla urgente de la aplicación?,7,1
+e5+bm25,8,literal,Acuerdos de niveles de servicio ANS para los servicios alojados en las secciones de TI,8,1
+e5+bm25,8,parafraseada,¿Qué debe contener el documento que fija la calidad de servicio de una aplicación hospedada en la sede?,8,1
+e5+bm25,9,literal,Soluciones de gestión unificada de amenazas para la seguridad de las redes de datos,9,1
+e5+bm25,9,parafraseada,Requisitos para comprar un firewall que proteja la red de la sede,9,1
+e5+bm25,10,literal,Definición y lineamientos para el uso de software libre,10,1
+e5+bm25,10,parafraseada,¿Puedo instalar Linux y programas de código abierto en los equipos de la universidad?,25,3
+e5+bm25,11,literal,Concepto técnico para la selección de contratistas que prestan servicios de informática y comunicaciones,11,1
+e5+bm25,11,parafraseada,Voy a contratar a una persona para dar soporte de sistemas: ¿qué requisito técnico necesito?,11,1
+e5+bm25,12,literal,Servicio telefónico institucional con tecnología IP y SIP,12,1
+e5+bm25,12,parafraseada,¿Se pueden comprar teléfonos análogos para una oficina?,12,1
+e5+bm25,13,literal,"Requisitos mínimos de hardware para Windows: memoria, disco duro y procesador compatible con PAE",13,1
+e5+bm25,13,parafraseada,Fin del soporte de Microsoft para versiones antiguas de Windows en los equipos de escritorio,3,2
+e5+bm25,14,literal,Mantenimiento y nuevos proyectos de cableado estructurado bajo estándares ANSI y TIA,14,1
+e5+bm25,14,parafraseada,Vamos a ampliar los puntos de red de un edificio: ¿qué planos y pruebas debo entregar?,14,1
+e5+bm25,15,literal,Nivel de obsolescencia de los equipos de cómputo y concepto técnico para su retiro,15,1
+e5+bm25,15,parafraseada,¿Cuándo se considera que un computador ya no sirve y se puede dar de baja?,15,1
+e5+bm25,16,literal,Política de copias de seguridad backups y pruebas de restauración de la información,16,1
+e5+bm25,16,parafraseada,¿Cómo se deben enviar por mensajería discos con información confidencial?,16,1
+e5+bm25,17,literal,Implementación de aplicaciones para dispositivos móviles,17,1
+e5+bm25,17,parafraseada,Queremos publicar una app para celulares que use el usuario institucional para iniciar sesión,25,4
+e5+bm25,18,literal,"Clasificación del licenciamiento de software: perpetuo, por suscripción y tipo campus",18,1
+e5+bm25,18,parafraseada,¿Qué sanción hay por instalar software pirata en un computador de la universidad?,18,1
+e5+bm25,19,literal,Sistema EasyPOS para puntos de venta presenciales,19,1
+e5+bm25,19,parafraseada,Requisitos del software de caja para la cafetería o la tienda universitaria,19,1
+e5+bm25,20,literal,Carné institucional con tarjeta inteligente y código de barras,20,1
+e5+bm25,20,parafraseada,¿Qué datos debe llevar impresos el documento de identificación de un estudiante?,20,1
+e5+bm25,21,literal,Renting de equipos de cómputo con contrato de renting total,21,1
+e5+bm25,21,parafraseada,Condiciones para alquilar computadores en lugar de comprarlos,25,3
+e5+bm25,22,literal,Control de acceso a los activos de información según perfiles de usuario,22,1
+e5+bm25,22,parafraseada,¿Cuándo se desactiva la cuenta de un contratista que termina su vínculo con la universidad?,22,1
+e5+bm25,23,literal,"Comunicaciones unificadas: mensajería, telefonía, videoconferencia y colaboración",23,1
+e5+bm25,23,parafraseada,"¿Qué plataforma usa la universidad para correo, chat y reuniones virtuales?",23,1
+e5+bm25,24,literal,"Aulas híbridas con cámara PTZ, pantalla interactiva y barra de sonido",24,1
+e5+bm25,24,parafraseada,Equipos para dictar clases presenciales y virtuales al mismo tiempo,1,3
+e5+bm25,25,literal,"Compra de computadores, impresoras y escáneres con Windows 11 y antivirus institucional",25,1
+e5+bm25,25,parafraseada,¿Qué especificaciones debe tener un computador nuevo para un profesor?,25,1
+jina,1,literal,Alquiler de elementos informáticos por menos de una semana y elementos consumibles como cables y memorias,21,2
+jina,1,parafraseada,¿Necesito concepto técnico para comprar cámaras fotográficas o gafas de realidad virtual?,1,1
+jina,2,literal,Adquisición de licencias de software específicas para una dependencia,2,1
+jina,2,parafraseada,Quiero comprar la licencia de un programa especializado que solo usará mi facultad,18,2
+jina,3,literal,Actualización del sistema operativo Windows y de la herramienta Office,3,1
+jina,3,parafraseada,¿Es un riesgo de seguridad seguir usando versiones viejas de Office en los computadores?,3,1
+jina,4,literal,"Análisis de viabilidad con requerimientos funcionales, no funcionales y costo total de propiedad TCO",4,1
+jina,4,parafraseada,¿Cómo justifico técnicamente un proyecto de software antes de contratarlo?,18,3
+jina,5,literal,Adquisición de servidores y su incorporación a la plataforma de virtualización,5,1
+jina,5,parafraseada,Mi dependencia necesita comprar una máquina física para alojar una aplicación,25,6
+jina,6,literal,"Desarrollo e implementación de soluciones informáticas, prueba piloto y gestión de cambio",6,1
+jina,6,parafraseada,¿Qué pasos debo seguir antes de poner en producción un nuevo sistema de información?,6,1
+jina,7,literal,Contrato de soporte y mantenimiento con tiempos de atención según la prioridad del incidente,7,1
+jina,7,parafraseada,¿Cuánto tiempo tiene el proveedor para resolver una falla urgente de la aplicación?,7,1
+jina,8,literal,Acuerdos de niveles de servicio ANS para los servicios alojados en las secciones de TI,8,1
+jina,8,parafraseada,¿Qué debe contener el documento que fija la calidad de servicio de una aplicación hospedada en la sede?,7,2
+jina,9,literal,Soluciones de gestión unificada de amenazas para la seguridad de las redes de datos,9,1
+jina,9,parafraseada,Requisitos para comprar un firewall que proteja la red de la sede,9,1
+jina,10,literal,Definición y lineamientos para el uso de software libre,10,1
+jina,10,parafraseada,¿Puedo instalar Linux y programas de código abierto en los equipos de la universidad?,10,1
+jina,11,literal,Concepto técnico para la selección de contratistas que prestan servicios de informática y comunicaciones,11,1
+jina,11,parafraseada,Voy a contratar a una persona para dar soporte de sistemas: ¿qué requisito técnico necesito?,13,4
+jina,12,literal,Servicio telefónico institucional con tecnología IP y SIP,12,1
+jina,12,parafraseada,¿Se pueden comprar teléfonos análogos para una oficina?,25,2
+jina,13,literal,"Requisitos mínimos de hardware para Windows: memoria, disco duro y procesador compatible con PAE",13,1
+jina,13,parafraseada,Fin del soporte de Microsoft para versiones antiguas de Windows en los equipos de escritorio,13,1
+jina,14,literal,Mantenimiento y nuevos proyectos de cableado estructurado bajo estándares ANSI y TIA,14,1
+jina,14,parafraseada,Vamos a ampliar los puntos de red de un edificio: ¿qué planos y pruebas debo entregar?,14,1
+jina,15,literal,Nivel de obsolescencia de los equipos de cómputo y concepto técnico para su retiro,15,1
+jina,15,parafraseada,¿Cuándo se considera que un computador ya no sirve y se puede dar de baja?,15,1
+jina,16,literal,Política de copias de seguridad backups y pruebas de restauración de la información,16,1
+jina,16,parafraseada,¿Cómo se deben enviar por mensajería discos con información confidencial?,16,1
+jina,17,literal,Implementación de aplicaciones para dispositivos móviles,17,1
+jina,17,parafraseada,Queremos publicar una app para celulares que use el usuario institucional para iniciar sesión,17,1
+jina,18,literal,"Clasificación del licenciamiento de software: perpetuo, por suscripción y tipo campus",18,1
+jina,18,parafraseada,¿Qué sanción hay por instalar software pirata en un computador de la universidad?,18,1
+jina,19,literal,Sistema EasyPOS para puntos de venta presenciales,19,1
+jina,19,parafraseada,Requisitos del software de caja para la cafetería o la tienda universitaria,25,2
+jina,20,literal,Carné institucional con tarjeta inteligente y código de barras,20,1
+jina,20,parafraseada,¿Qué datos debe llevar impresos el documento de identificación de un estudiante?,20,1
+jina,21,literal,Renting de equipos de cómputo con contrato de renting total,21,1
+jina,21,parafraseada,Condiciones para alquilar computadores en lugar de comprarlos,21,1
+jina,22,literal,Control de acceso a los activos de información según perfiles de usuario,22,1
+jina,22,parafraseada,¿Cuándo se desactiva la cuenta de un contratista que termina su vínculo con la universidad?,22,1
+jina,23,literal,"Comunicaciones unificadas: mensajería, telefonía, videoconferencia y colaboración",23,1
+jina,23,parafraseada,"¿Qué plataforma usa la universidad para correo, chat y reuniones virtuales?",23,1
+jina,24,literal,"Aulas híbridas con cámara PTZ, pantalla interactiva y barra de sonido",24,1
+jina,24,parafraseada,Equipos para dictar clases presenciales y virtuales al mismo tiempo,1,2
+jina,25,literal,"Compra de computadores, impresoras y escáneres con Windows 11 y antivirus institucional",25,1
+jina,25,parafraseada,¿Qué especificaciones debe tener un computador nuevo para un profesor?,13,2

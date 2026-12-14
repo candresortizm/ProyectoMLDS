@@ -29,3 +29,11 @@ def test_sin_vector_no_llama_al_llm(tmp_path, embedder_falso, cliente_falso):
     r = RAG(embedder_falso, tmp_path, cliente_falso).responder("desconocido")
     assert r == Respuesta(SIN_RESULTADOS, [])
     assert cliente_falso.llamadas == 0
+
+
+def test_hibrido_sube_el_fragmento_con_la_palabra_exacta(tmp_path, embedder_falso):
+    indexar(embedder_falso, tmp_path)
+    fuentes = RAG(embedder_falso, tmp_path, hibrido=True).buscar("abierto", k=2)
+
+    assert fuentes[0].chunk_id == "Directriz_2#1"  # el único con la palabra "abierto"
+    assert len(fuentes) == 2

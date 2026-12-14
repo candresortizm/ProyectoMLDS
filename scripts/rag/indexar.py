@@ -5,9 +5,11 @@ Antes hay que haber generado los vectores del modelo:
     uv run python scripts/training/train_doc2vec.py   # Doc2Vec
     uv run python scripts/training/main.py            # Jina
 
+MiniLM y e5 no necesitan paso previo: calculan sus vectores al indexar.
+
 Uso (desde la raíz del repositorio):
 
-    uv run python scripts/rag/indexar.py                   # los dos
+    uv run python scripts/rag/indexar.py                   # todos
     uv run python scripts/rag/indexar.py --modelo doc2vec  # solo uno
 """
 

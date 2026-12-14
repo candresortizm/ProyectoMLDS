@@ -8,6 +8,7 @@ from rag_dned.rag.generador import (
     FaltaClaveGroq,
     construir_mensajes,
     generar,
+    reformular,
 )
 
 MENSAJES = [{"role": "user", "content": "hola"}]
@@ -65,3 +66,16 @@ def test_errores_de_groq_se_explican(cliente_falso, error, mensaje):
     cliente_falso.chat.completions.create = fallar
     with pytest.raises(ErrorGroq, match=mensaje):
         generar(MENSAJES, cliente=cliente_falso)
+
+
+def test_sin_historial_no_reformula(cliente_falso):
+    assert reformular("¿Y en las sedes?", [], cliente=cliente_falso) == "¿Y en las sedes?"
+    assert cliente_falso.llamadas == 0
+
+
+def test_con_historial_reformula_la_pregunta(cliente_falso):
+    cliente_falso.respuesta = "¿Se puede instalar Linux en las sedes?"
+    historial = [{"role": "user", "content": "¿Se puede instalar Linux?"}]
+
+    assert reformular("¿Y en las sedes?", historial, cliente=cliente_falso) == cliente_falso.respuesta
+    assert "¿Se puede instalar Linux?" in cliente_falso.argumentos["messages"][1]["content"]

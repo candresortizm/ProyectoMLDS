@@ -81,3 +81,27 @@ def generar(mensajes: list[dict[str, str]], cliente=None, modelo: str | None = N
     except groq.APIError as error:
         raise ErrorGroq(_explicar(error, modelo)) from error
     return (respuesta.choices[0].message.content or "").strip()
+
+
+INSTRUCCIONES_REFORMULAR = (
+    "Reescribe la última pregunta para que se entienda sola, usando la conversación previa "
+    "solo si la pregunta depende de ella. Responde únicamente con la pregunta, en español."
+)
+
+
+def reformular(consulta: str, historial: list[dict[str, str]], cliente=None) -> str:
+    """Convierte una pregunta de seguimiento en una pregunta completa para buscar.
+
+    Sin historial, o si Groq falla, devuelve la consulta tal cual.
+    """
+    if not historial:
+        return consulta
+    charla = "\n".join(f"{m['role']}: {m['content'][:500]}" for m in historial[-4:])
+    mensajes = [
+        {"role": "system", "content": INSTRUCCIONES_REFORMULAR},
+        {"role": "user", "content": f"Conversación:\n{charla}\n\nÚltima pregunta: {consulta}"},
+    ]
+    try:
+        return generar(mensajes, cliente=cliente) or consulta
+    except RuntimeError:
+        return consulta

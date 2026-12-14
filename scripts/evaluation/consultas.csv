@@ -1,0 +1,51 @@
+num_directriz,tipo,consulta
+1,literal,Alquiler de elementos informáticos por menos de una semana y elementos consumibles como cables y memorias
+1,parafraseada,¿Necesito concepto técnico para comprar cámaras fotográficas o gafas de realidad virtual?
+2,literal,Adquisición de licencias de software específicas para una dependencia
+2,parafraseada,Quiero comprar la licencia de un programa especializado que solo usará mi facultad
+3,literal,Actualización del sistema operativo Windows y de la herramienta Office
+3,parafraseada,¿Es un riesgo de seguridad seguir usando versiones viejas de Office en los computadores?
+4,literal,"Análisis de viabilidad con requerimientos funcionales, no funcionales y costo total de propiedad TCO"
+4,parafraseada,¿Cómo justifico técnicamente un proyecto de software antes de contratarlo?
+5,literal,Adquisición de servidores y su incorporación a la plataforma de virtualización
+5,parafraseada,Mi dependencia necesita comprar una máquina física para alojar una aplicación
+6,literal,"Desarrollo e implementación de soluciones informáticas, prueba piloto y gestión de cambio"
+6,parafraseada,¿Qué pasos debo seguir antes de poner en producción un nuevo sistema de información?
+7,literal,Contrato de soporte y mantenimiento con tiempos de atención según la prioridad del incidente
+7,parafraseada,¿Cuánto tiempo tiene el proveedor para resolver una falla urgente de la aplicación?
+8,literal,Acuerdos de niveles de servicio ANS para los servicios alojados en las secciones de TI
+8,parafraseada,¿Qué debe contener el documento que fija la calidad de servicio de una aplicación hospedada en la sede?
+9,literal,Soluciones de gestión unificada de amenazas para la seguridad de las redes de datos
+9,parafraseada,Requisitos para comprar un firewall que proteja la red de la sede
+10,literal,Definición y lineamientos para el uso de software libre
+10,parafraseada,¿Puedo instalar Linux y programas de código abierto en los equipos de la universidad?
+11,literal,Concepto técnico para la selección de contratistas que prestan servicios de informática y comunicaciones
+11,parafraseada,Voy a contratar a una persona para dar soporte de sistemas: ¿qué requisito técnico necesito?
+12,literal,Servicio telefónico institucional con tecnología IP y SIP
+12,parafraseada,¿Se pueden comprar teléfonos análogos para una oficina?
+13,literal,"Requisitos mínimos de hardware para Windows: memoria, disco duro y procesador compatible con PAE"
+13,parafraseada,Fin del soporte de Microsoft para versiones antiguas de Windows en los equipos de escritorio
+14,literal,Mantenimiento y nuevos proyectos de cableado estructurado bajo estándares ANSI y TIA
+14,parafraseada,Vamos a ampliar los puntos de red de un edificio: ¿qué planos y pruebas debo entregar?
+15,literal,Nivel de obsolescencia de los equipos de cómputo y concepto técnico para su retiro
+15,parafraseada,¿Cuándo se considera que un computador ya no sirve y se puede dar de baja?
+16,literal,Política de copias de seguridad backups y pruebas de restauración de la información
+16,parafraseada,¿Cómo se deben enviar por mensajería discos con información confidencial?
+17,literal,Implementación de aplicaciones para dispositivos móviles
+17,parafraseada,Queremos publicar una app para celulares que use el usuario institucional para iniciar sesión
+18,literal,"Clasificación del licenciamiento de software: perpetuo, por suscripción y tipo campus"
+18,parafraseada,¿Qué sanción hay por instalar software pirata en un computador de la universidad?
+19,literal,Sistema EasyPOS para puntos de venta presenciales
+19,parafraseada,Requisitos del software de caja para la cafetería o la tienda universitaria
+20,literal,Carné institucional con tarjeta inteligente y código de barras
+20,parafraseada,¿Qué datos debe llevar impresos el documento de identificación de un estudiante?
+21,literal,Renting de equipos de cómputo con contrato de renting total
+21,parafraseada,Condiciones para alquilar computadores en lugar de comprarlos
+22,literal,Control de acceso a los activos de información según perfiles de usuario
+22,parafraseada,¿Cuándo se desactiva la cuenta de un contratista que termina su vínculo con la universidad?
+23,literal,"Comunicaciones unificadas: mensajería, telefonía, videoconferencia y colaboración"
+23,parafraseada,"¿Qué plataforma usa la universidad para correo, chat y reuniones virtuales?"
+24,literal,"Aulas híbridas con cámara PTZ, pantalla interactiva y barra de sonido"
+24,parafraseada,Equipos para dictar clases presenciales y virtuales al mismo tiempo
+25,literal,"Compra de computadores, impresoras y escáneres con Windows 11 y antivirus institucional"
+25,parafraseada,¿Qué especificaciones debe tener un computador nuevo para un profesor?
