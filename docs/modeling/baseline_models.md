@@ -34,7 +34,11 @@ Como referencia, un buscador aleatorio obtendría HR@1 = 0,04 y HR@5 = 0,20.
 | Literales (25) | 0,72 | 0,96 | 0,96 | 0,827 |
 | Parafraseadas (25) | 0,32 | 0,52 | 0,60 | 0,467 |
 | *Todas, sin título antepuesto* | *0,40* | *0,62* | *0,74* | *0,556* |
-| *Modelo entrenado (Jina v2 es), para comparar* | *0,80* | *0,96* | *0,98* | *0,881* |
+| *Jina v2 es (preentrenado), para comparar* | *0,80* | *0,96* | *0,98* | *0,881* |
+| *MiniLM (ONNX), para comparar* | *0,76* | *0,88* | *0,96* | *0,837* |
+| *e5-small (ONNX, desplegado), para comparar* | *0,82* | *0,92* | *0,94* | *0,877* |
+
+Las filas de MiniLM y e5-small salen de la sección 8 del notebook, con el mismo código que usa la app. En el índice desplegado (`app/datos/`), e5-small obtiene HR@1 = 0,88; la diferencia se debe a los datos y al equipo en que se generaron los vectores (sección 8.1).
 
 ### Referencia léxica BM25
 
@@ -58,11 +62,12 @@ BM25 supera con claridad a Doc2Vec (14 consultas a favor y 0 en contra, p < 0,00
 - **Depende del vocabulario literal.** Con consultas parafraseadas, el HR@1 cae a 0,32. De las 11 consultas en las que deja la respuesta correcta después del quinto lugar, 10 son parafraseadas.
 - **Corpus muy pequeño para aprender significado.** Con 142 chunks y unas 1.000 palabras de vocabulario, el modelo ignora al inferir las palabras que no vio en el entrenamiento, como *app*, *celulares* o *firewall*.
 - **Le afectan las directrices largas y el ruido del OCR.** Las directrices No. 24 (13 chunks) y No. 20 (10 chunks) son las que más se cuelan por error en el primer lugar, 5 veces cada una.
+- **Su espacio de embeddings separa peor las directrices.** Solo el 63 % de los chunks tienen como vecino más cercano otro chunk de su misma directriz, frente al 82 % de e5-small y el 85 % de Jina (sección 8.3 del notebook).
 - Anteponer el título de la directriz le ayudó (HR@1 pasó de 0,40 a 0,52), pero la mejora fue mayor en las consultas literales.
 
 ## Conclusiones
 
-El baseline Doc2Vec cumple su función como línea base: supera al azar y funciona aceptablemente cuando la consulta comparte palabras con la directriz. Sin embargo, su dependencia del vocabulario literal lo hace poco útil frente a preguntas de usuarios reales. El modelo `jinaai/jina-embeddings-v2-base-es` (Günther et al., 2023; Mohr et al., 2024) lo supera en todas las métricas: +28 puntos en HR@1, con 16 consultas acertadas por Jina y falladas por Doc2Vec, frente a 2 en sentido contrario (McNemar, p ≈ 0,001). Por eso se adopta Jina como modelo de recuperación. Para mejorar el baseline harían falta más texto de entrenamiento o un mejor fragmentado; con este tamaño de corpus su margen de mejora es limitado.
+El baseline Doc2Vec cumple su función como línea base: supera al azar y funciona aceptablemente cuando la consulta comparte palabras con la directriz. Sin embargo, su dependencia del vocabulario literal lo hace poco útil frente a preguntas de usuarios reales. El modelo ganador, **multilingual-e5-small** (Wang et al., 2024) en ONNX cuantizado, lo supera en el primer lugar por 30 puntos (HR@1 = 0,82 frente a 0,52): acierta 15 consultas que Doc2Vec falla y ninguna en sentido contrario (McNemar, p < 0,001). Jina v2 es (Günther et al., 2023; Mohr et al., 2024) logra un desempeño equivalente (HR@1 = 0,80; 16 contra 2 frente a Doc2Vec, p ≈ 0,001), pero necesita ~4 GB de memoria; e5-small cabe en un servicio gratuito y es el modelo desplegado (ver [`model_report.md`](model_report.md)). Para mejorar el baseline harían falta más texto de entrenamiento o un mejor fragmentado; con este tamaño de corpus su margen de mejora es limitado.
 
 ## Referencias
 
@@ -75,3 +80,5 @@ Mohr, I., Krimmel, M., Sturua, S., Akram, M. K., Koukounas, A., Günther, M., Ma
 Řehůřek, R. y Sojka, P. (2010). Software framework for topic modelling with large corpora. En *Proceedings of the LREC 2010 Workshop on New Challenges for NLP Frameworks* (pp. 46–50). ELRA. https://is.muni.cz/publication/884893/en
 
 Voorhees, E. M. (2000). The TREC-8 question answering track report. En E. M. Voorhees y D. K. Harman (Eds.), *The Eighth Text REtrieval Conference (TREC-8)* (NIST Special Publication 500-246, pp. 77–82). National Institute of Standards and Technology. https://trec.nist.gov/pubs/trec8/t8_proceedings.html
+
+Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R. y Wei, F. (2024). *Multilingual E5 text embeddings: A technical report* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2402.05672
