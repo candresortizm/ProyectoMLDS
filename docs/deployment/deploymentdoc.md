@@ -106,3 +106,33 @@ flowchart LR
   - **Groq:** si el modelo por defecto se retira, cambiar `GROQ_MODEL`.
   - **Disponibilidad:** las apps gratuitas se suspenden tras un tiempo sin visitas y se reactivan al abrirlas (el primer acceso tarda más).
   - **Limitaciones actuales:** no hay autenticación ni registro de las preguntas de los usuarios, así que no hay monitoreo del desempeño en uso real. La actualización del corpus es manual.
+
+## Costos de la infraestructura
+
+Costos del despliegue actual y de lo que costaría si el proyecto crece. Las tarifas de los proveedores cambian; deben verificarse en sus páginas oficiales antes de decidir.
+
+| Componente | Servicio | Costo actual | Observaciones |
+| --- | --- | --- | --- |
+| Alojamiento de la app | Streamlit Community Cloud | USD 0 | Plan gratuito para apps públicas conectadas a GitHub. Recursos limitados y suspensión tras un tiempo sin visitas. |
+| Código y despliegue continuo | GitHub (repositorio público) | USD 0 | El redespliegue se dispara con cada cambio en `main`. |
+| Modelo de búsqueda | Hugging Face (descarga de `multilingual-e5-small`) | USD 0 | Modelo abierto; se descarga una vez por arranque (~135 MB). |
+| Redacción con IA | Groq (`openai/gpt-oss-20b`) | USD 0 en la capa gratuita | Opcional y sujeta a límites de uso. Sin clave, la app funciona en modo *Solo búsqueda*. |
+| Base de datos vectorial | No se usa | USD 0 | El índice (142 vectores) vive en memoria. |
+| Preparación de datos (OCR, vectores) | Equipo local del equipo | USD 0 | Se ejecuta de forma puntual al cambiar el corpus. |
+| **Total mensual** | | **USD 0** | |
+
+### Costos de mantenimiento
+
+- **Tiempo de personas:** es el costo real del proyecto. Se estima en pocas horas al mes: actualizar el corpus cuando la DNED publique o modifique directrices (adquisición, procesamiento, `preparar_datos.py` y revisión), actualizar dependencias y correr las pruebas, y revisar que la app y el modelo de Groq sigan disponibles.
+- **Sin operación continua:** no hay servidores, bases de datos ni certificados que administrar; el proveedor se encarga de la plataforma.
+
+### Escenarios si el uso crece
+
+| Escenario | Qué cambia | Costo adicional |
+| --- | --- | --- |
+| Se superan los límites gratuitos de Groq | Pasar a un plan de pago por tokens, o usar una clave por usuario. | Variable, proporcional al número de preguntas con IA; cada respuesta usa pocos fragmentos y una salida breve. |
+| Se requiere disponibilidad permanente o más memoria (la app usa ~500 MB) | Alojar en una máquina virtual o contenedor propio de la universidad o de un proveedor en la nube. | Costo mensual del servidor (una instancia pequeña de CPU es suficiente; no requiere GPU). |
+| Se requiere acceso restringido o monitoreo | Agregar autenticación (por ejemplo, identidades digitales de la universidad) y registro de consultas. | Horas de desarrollo y, si aplica, almacenamiento de registros. |
+| Corpus mucho mayor | Reemplazar el índice en memoria por una base de datos vectorial. | Servicio gestionado o servidor adicional. |
+
+El diseño ligero (e5-small cuantizado, sin `torch` ni base de datos vectorial, y sin GPU) se eligió justamente para mantener estos costos en cero y facilitar migrar a un servidor propio si la DNED decide adoptar la herramienta.
